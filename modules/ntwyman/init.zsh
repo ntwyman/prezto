@@ -62,13 +62,6 @@ if [ -d $HOME/bin ]; then
     path+=$HOME/bin
 fi
 
-if [ -d $HOME/.asdf ]; then
-    . "$HOME/.asdf/asdf.sh"
-fi
-
-if [ -d $HOME/Applications/flutter ]; then
-    path+=$HOME/Applications/flutter/bin
-fi
 
 setopt +o nomatch
 jdir=$(ls -d /Applications/Julia* 2>/dev/null)
@@ -93,17 +86,17 @@ if type brew &>/dev/null; then
     compinit
 fi
 
-if which swiftenv >/dev/null; then
-    eval "$(swiftenv init -)"
-fi
-
-if [ -d $HOME/esp/esp-idf ]; then
-    alias idf_on='. $HOME/esp/esp-idf/export.sh && . $HOME/esp/esp-matter/export.sh'
-fi
 
 if [ -h "/opt/homebrew/bin/assume" ]; then
     alias assume="source /opt/homebrew/bin/assume"
 fi
+
+if [ -d $HOME/.local/lib/google-cloud-sdk ]; then
+    source $HOME/.local/lib/google-cloud-sdk/completion.zsh.inc
+    source $HOME/.local/lIb/google-cloud-sdk/path.zsh.inc
+fi
+
+
 
 if [ -x "/opt/homebrew/bin/terraform" ]; then
     # May need to move bashcompinit if it is used elsewhere
@@ -118,3 +111,7 @@ if [ -d $HOME/Library/pnpm ]; then
     *) export PATH="$PNPM_HOME:$PATH" ;;
     esac
 fi
+
+for d in /Applications/Racket*;
+    do path+=$d/bin
+done
