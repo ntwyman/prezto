@@ -112,6 +112,8 @@ if [ -d $HOME/Library/pnpm ]; then
     esac
 fi
 
-for d in /Applications/Racket*;
-    do path+=$d/bin
-done
+if [-d /Applications/Racket ]; then
+    for d in /Applications/Racket*;
+        do path+=$d/bin
+    done
+fi
