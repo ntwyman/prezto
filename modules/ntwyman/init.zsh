@@ -112,7 +112,7 @@ if [ -d $HOME/Library/pnpm ]; then
     esac
 fi
 
-if [-d /Applications/Racket ]; then
+if [ -d /Applications/Racket ]; then
     for d in /Applications/Racket*;
         do path+=$d/bin
     done
